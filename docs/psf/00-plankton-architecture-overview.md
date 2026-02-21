@@ -5,7 +5,7 @@
 - **Purpose**: Reusable template (Plankton) for automated code
   quality enforcement via Claude Code hooks
 - **Scope**: Hook scripts (`.claude/hooks/`), linter configs,
-  CI/pre-commit pipelines
+  CI/hk pipelines
 - **Key responsibilities**:
   - Three-phase linting (format, collect, delegate)
     on every Edit/Write
@@ -21,7 +21,7 @@
 ## Scope & Context
 
 - **Goals**: Portable, zero-violation baseline with
-  automated enforcement in CC sessions and pre-commit
+  automated enforcement in CC sessions and hk hooks
 - **Non-goals**: Runtime app code; IDE integration
   beyond Claude Code; custom linter rule authoring
 - **Upstream**: Claude Code runtime (hook lifecycle:
@@ -43,7 +43,7 @@
   blocks legacy PMs (pip/npm/yarn) and suggests
   project-preferred alternatives (uv/bun)
 - **Dual enforcement**: CC hooks (real-time) +
-  pre-commit (commit-time) share linter configs
+  hk (commit-time) share linter configs
 - **Graceful degradation**: Optional tools skipped
   if absent; only `jaq` and `ruff` required
 - **Runtime configuration**: `config.json` controls
@@ -68,7 +68,7 @@ graph TB
     SH --> GIT[git diff<br/>Change Detection]
     SH --> AQ[AskUserQuestion<br/>Keep/Restore Dialog]
 
-    PC[Pre-Commit<br/>.pre-commit-config.yaml] --> LT
+    PC[hk<br/>hk.pkl] --> LT
     CI[GitHub Actions CI<br/>.github/workflows/ci.yml] --> PC
 
     CFG[config.json<br/>Runtime Config] --> MH
@@ -137,7 +137,7 @@ graph TB
     end
 
     subgraph "CI Layer"
-        PRECOMMIT[.pre-commit-config.yaml<br/>15 Hook Phases]
+        PRECOMMIT[hk.pkl<br/>Pre-commit + Check Hooks]
         GHA[GitHub Actions<br/>lint + test jobs]
     end
 
@@ -270,7 +270,7 @@ graph TB
 - **Observability**: `HOOK_DEBUG_MODEL=1` for model
   selection; `HOOK_SKIP_SUBPROCESS=1` skips delegation;
   `--self-test` for automated validation
-- **CI/CD**: GitHub Actions runs pre-commit (lint)
+- **CI/CD**: GitHub Actions runs hk check (lint)
   - pytest (test) on push/PR to main
 - **Package management**: `uv` for Python;
   `bun` for Node tools (biome, oxlint, markdownlint)
@@ -328,8 +328,8 @@ graph TB
   pm-agent 32) via TeamCreate; results in
   `.claude/tests/hooks/results/`
 - **Pre-commit**: 15-hook pipeline mirrors CC hook
-  phases; runs `uv run pre-commit run --all-files`
-- **CI**: GitHub Actions runs pre-commit (lint) + pytest (test) on push/PR to main
+  phases; runs `hk check --all`
+- **CI**: GitHub Actions runs hk check (lint) + pytest (test) on push/PR to main
 - **Type safety**: Python 3.11+; ty in Phase 2b;
   ruff with 50+ rule categories in preview mode
 - **Shell quality**: ShellCheck max enforcement
@@ -358,8 +358,8 @@ graph TB
 | `oxlint` | TS/JS type-aware linting | Optional; opt-in via `oxlint_tsgolint` |
 | `knip` | Dead code detection (TS/JS) | Optional; opt-in, project-scoped |
 | `tsgo` | TypeScript type checking | Optional; opt-in, session-scoped |
-| `actionlint` | GitHub Actions linting | Optional; pre-commit only |
-| `check-jsonschema` | GHA workflow schema | Optional; pre-commit only |
+| `actionlint` | GitHub Actions linting | Optional; hk check only |
+| `check-jsonschema` | GHA workflow schema | Optional; hk check only |
 | `flake8-async` | Async pattern linting | Optional; ASYNC rule codes |
 | `uv` | Python package management | Used for `uv run` tool invocation |
 

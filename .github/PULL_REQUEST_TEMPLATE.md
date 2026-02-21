@@ -9,5 +9,5 @@
 ## checklist
 
 - [ ] `.claude/hooks/test_hook.sh --self-test` passes
-- [ ] `uv run pre-commit run --all-files` passes (if Python changes)
+- [ ] `hk check --all` passes (if Python changes)
 - [ ] No linter config files modified (or modification is intentional)

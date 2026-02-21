@@ -36,9 +36,9 @@ error-on-warning = false
 # =============================================================================
 # TEST FILES - RELAXED RULES
 # =============================================================================
-# ASYMMETRY WITH .pre-commit-config.yaml (intentional):
+# ASYMMETRY WITH hk.pkl pre-commit hook (intentional):
 # - ty.toml: Includes tests/ with relaxed rules (comprehensive analysis)
-# - Pre-commit: Excludes tests/ entirely (fast commits, no blocking)
+# - hk pre-commit: Excludes tests/ entirely (fast commits, no blocking)
 # Rationale: Test code legitimately uses mocks, dynamic fixtures, and intentional
 # type violations. We warn (not error) to surface issues without blocking commits.
 # See: https://docs.astral.sh/ty/configuration/#per-directory-rule-overrides

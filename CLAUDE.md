@@ -35,6 +35,7 @@ you inherited. Fixing them is part of the edit, not a separate task.
 - `.markdownlint.jsonc` - Markdown linting rules
 - `.markdownlint-cli2.jsonc` - markdownlint-cli2 config
 - `.jscpd.json` - Duplicate code detection
+- `hk.pkl` - hk git hook configuration
 - `.claude/hooks/*` - Hook scripts
 - `.claude/settings.json` - Claude Code settings
 

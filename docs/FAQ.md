@@ -12,9 +12,9 @@ prompting alone can't reliably handle. Plankton is designed to be
 re-evaluated step by step. If a layer becomes unnecessary, remove it.
 No bloat carried forward.
 
-## How is this different from pre-commit hooks?
+## How is this different from traditional git hooks?
 
-Pre-commit hooks catch errors *after* you try to commit. You see the
+Commit-time hooks catch errors *after* you try to commit. You see the
 errors, copy-paste them to the agent, the agent fixes them, you commit
 again, more errors appear, creating an infinite loop that burns context and
 wastes turns. Plankton enforces quality *at write-time*: the moment the
@@ -44,7 +44,7 @@ will happily exhibit rule-gaming behavior: instead of fixing actual code
 issues, they modify your linting configuration to make violations
 disappear. Without structural protection, agents working autonomously
 will quietly edit your `.ruff.toml`, `biome.json`, `.shellcheckrc`, or
-pre-commit configs to loosen rules, and the violations vanish without
+hook configs to loosen rules, and the violations vanish without
 the code ever improving. Plankton prevents this through multiple defense
 layers: real-time blocking of config edits before they happen
 (PreToolUse hooks reject modifications to all linter config files),
@@ -103,7 +103,7 @@ Auto-formatting runs in under 100ms for most files. The Claude fix
 instance is synchronous (the main agent waits), but the trade-off is
 deliberate: 25 seconds of intelligent fixing saves minutes of manual
 error correction,
-context loss, and pre-commit loops. In practice, the main agent barely
+context loss, and commit-time loops. In practice, the main agent barely
 notices the process happening.
 
 ## What makes the linter choice so important?

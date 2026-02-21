@@ -15,7 +15,7 @@ format:
 	uv run ruff check --fix src tests
 
 install-hooks:
-	uv run pre-commit install
+	hk install
 
 clean:
 	find . -type d -name __pycache__ -exec rm -rf {} +

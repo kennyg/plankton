@@ -1,3 +1,5 @@
+> **Note**: This ADR predates the migration from pre-commit to hk (see hk.pkl). References to .pre-commit-config.yaml are historical.
+
 # ADR: TypeScript Hooks Expansion
 
 **Status**: Proposed

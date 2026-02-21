@@ -65,17 +65,23 @@ load_protected_files() {
 is_protected_config() {
   local check_basename="$1"
   local protected_file
+  local protected_list
+  protected_list=$(load_protected_files)
   while IFS= read -r protected_file; do
     [[ -z "${protected_file}" ]] && continue
     if [[ "${check_basename}" == "${protected_file}" ]]; then
       return 0
     fi
-  done < <(load_protected_files)
+  done <<< "${protected_list}"
   return 1
 }
 
 # Check if this is a protected linter config file
-if is_protected_config "${basename}"; then
+set +e
+is_protected_config "${basename}"
+is_protected=$?
+set -e
+if [[ "${is_protected}" -eq 0 ]]; then
   cat <<EOF
 {"decision": "block", "reason": "Protected linter config file (${basename}). Fix the code, not the rules."}
 EOF

@@ -9,7 +9,7 @@ drifts, naming conventions get ignored, dead code piles up as agents iterate
 and refactor, and stylistic choices you actually care about (quote style,
 import ordering, docstring format, complexity thresholds) get quietly
 overridden on every edit. You end up in this endless loop of copy-pasting
-pre-commit errors back into the agent, watching it fix half of them,
+commit-time hook errors back into the agent, watching it fix half of them,
 committing again, getting more errors. It's maddening. And the worst part:
 agents will happily modify your linter configs to make violations disappear
 instead of fixing the code. The rules get weaker and nobody notices.
@@ -55,8 +55,8 @@ for per-language installation and configuration.
 ## verify
 
 ```bash
-# Install pre-commit hooks (optional but recommended)
-uv run pre-commit install
+# Install commit-time hooks (optional but recommended)
+hk install
 
 # Run the hook self-test suite
 .claude/hooks/test_hook.sh --self-test
@@ -65,7 +65,7 @@ uv run pre-commit install
 ## how it works
 
 I built Plankton because I was tired of the copy-paste loop. You tell the
-agent your rules, it ignores half of them, you commit, pre-commit hooks catch
+agent your rules, it ignores half of them, you commit, commit-time hooks catch
 15 violations, you paste them back in, the agent fixes 12, you commit again, 3
 more appear. Round and round. Worse, I noticed agents exhibit rule-gaming
 behavior: instead of fixing code, they quietly modify your `.ruff.toml` or
@@ -138,7 +138,7 @@ reference in [docs/REFERENCE.md](docs/REFERENCE.md).
 ## faq
 
 See [docs/FAQ.md](docs/FAQ.md) for answers to common questions: how this
-differs from pre-commit hooks, whether models will make this unnecessary, why
+differs from traditional git hooks, whether models will make this unnecessary, why
 agents modify linting rules, and more.
 
 ## todos

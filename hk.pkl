@@ -1,0 +1,122 @@
+amends "package://github.com/jdx/hk/releases/download/v1.36.0/hk@1.36.0#/Config.pkl"
+import "package://github.com/jdx/hk/releases/download/v1.36.0/hk@1.36.0#/Builtins.pkl"
+
+local formatters = new Mapping<String, Step> {
+  ["ruff-format"] = Builtins.ruff_format
+  ["biome"] = Builtins.biome
+  ["shfmt"] = (Builtins.shfmt) { stage = "*" }
+  ["taplo-format"] = Builtins.taplo_format
+  ["markdownlint"] = (Builtins.markdown_lint) {
+    glob = List("**/*.md", "**/*.markdown")
+  }
+}
+
+local linters = new Mapping<String, Step> {
+  // Python
+  ["ruff"] = (Builtins.ruff) { depends = "ruff-format" }
+  ["ty"] = Builtins.ty
+  ["flake8-async"] {
+    glob = List("**/*.py")
+    exclude = List("tests/**", "scripts/**", "docs/**")
+    check = "flake8 --select=ASYNC {{ files }}"
+  }
+
+  // TOML
+  ["taplo-check"] {
+    glob = List("**/*.toml")
+    check = "taplo check {{ files }}"
+    depends = "taplo-format"
+  }
+
+  // JSON syntax
+  ["check-json"] {
+    glob = List("**/*.json")
+    check = "jaq empty {{ files }}"
+  }
+
+  // GitHub Actions
+  ["check-jsonschema"] {
+    glob = List(".github/workflows/*.yml", ".github/workflows/*.yaml")
+    check = "check-jsonschema --builtin-schema github-workflows {{ files }}"
+  }
+  ["actionlint"] = Builtins.actionlint
+
+  // Shell
+  ["shellcheck"] = (Builtins.shellcheck) {
+    check = "shellcheck -o all {{ files }}"
+  }
+
+  // YAML
+  ["yamllint"] = Builtins.yamllint
+
+  // Dockerfile
+  ["hadolint"] = Builtins.hadolint
+
+  // Duplicates
+  ["jscpd"] {
+    glob = List("**/*.py", "**/*.ts", "**/*.tsx", "**/*.js", "**/*.jsx", "**/*.sh")
+    check = "jscpd --config .jscpd.json {{ files }}"
+    batch = true
+  }
+
+  // Package manager enforcement
+  ["no-pip"] {
+    glob = List("**/*.sh", "**/Makefile", "**/*.yml", "**/*.yaml")
+    check = """
+      if grep -rE '(^|[[:space:]])pip install' {{ files }}; then
+        echo "ERROR: Use 'uv add' or 'uv run' instead of pip install"
+        exit 1
+      fi
+      """
+  }
+  ["no-npm-yarn"] {
+    glob = List("**/*.sh", "**/Makefile", "**/*.yml", "**/*.yaml")
+    check = """
+      if grep -rE '(^|[[:space:]])(npm|yarn) (install|add|run)' {{ files }}; then
+        echo "ERROR: Use 'bun' instead of npm/yarn"
+        exit 1
+      fi
+      """
+  }
+}
+
+// CI-only: too slow or advisory for commit-time
+local ci_only = new Mapping<String, Step> {
+  ["vulture"] {
+    glob = List("**/*.py")
+    check = "vulture {{ files }} vulture_whitelist.py"
+    batch = true
+  }
+  ["bandit"] {
+    glob = List("**/*.py")
+    check = "bandit -r {{ files }} -ll --quiet"
+    batch = true
+  }
+  ["knip"] {
+    glob = List("**/*.ts", "**/*.tsx", "**/*.js", "**/*.jsx")
+    check = "knip"
+    batch = true
+  }
+}
+
+hooks {
+  ["pre-commit"] {
+    fix   = true
+    stash = "git"
+    steps {
+      ...formatters
+      ...linters
+    }
+  }
+  ["fix"] {
+    fix   = true
+    stash = "none"
+    steps = formatters
+  }
+  ["check"] {
+    steps {
+      ...linters
+      ...ci_only
+    }
+  }
+}

@@ -1416,7 +1416,7 @@ enforcement model to balance strict standards with practical constraints:
 | Layer | Scope | Config | Purpose |
 | --- | --- | --- | --- |
 | Hook (PostToolUse) | ALL `.md` files | `.markdownlint*.jsonc` | Boy Scout |
-| CI (pre-commit) | Maintained only | `.markdownlintignore` | Zero violations |
+| CI (hk check) | Maintained only | `.markdownlintignore` | Zero violations |
 
 **CI-Scoped Paths** (must have zero violations):
 

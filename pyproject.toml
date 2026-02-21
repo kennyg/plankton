@@ -7,23 +7,22 @@ dependencies = []
 
 [project.optional-dependencies]
 dev = [
-    # Linting & formatting
-    "ruff",
-    "ty",
-    "flake8",
-    "flake8-pydantic",
-    "flake8-async",
-    "vulture",
-    "bandit",
-    # Testing
-    "pytest",
-    "pytest-xdist",
-    # Pre-commit
-    "pre-commit",
-    # YAML linting
-    "yamllint",
-    # JSON schema validation
-    "check-jsonschema",
+  # Linting & formatting
+  "ruff",
+  "ty",
+  "flake8",
+  "flake8-pydantic",
+  "flake8-async",
+  "vulture",
+  "bandit",
+  # Testing
+  "pytest",
+  "pytest-xdist",
+
+  # YAML linting
+  "yamllint",
+  # JSON schema validation
+  "check-jsonschema",
 ]
 
 [tool.pytest.ini_options]
